@@ -18,8 +18,8 @@ const PORTAL_URL = 'https://example.com/careers';
 
 Every "See open roles" button and team link picks it up.
 
-## Publish on GitHub Pages
+## Hosting
 
-1. Put `index.html`, `assets/` and `share.png` at the root of the repository's `main` branch.
-2. In the repository, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
-3. After a minute the page is live at `https://<your-user>.github.io/<repository>/`.
+Live at https://asadante.github.io/pavenautics-careers/
+
+GitHub Pages serves this site from the `gh-pages` branch. After changing `main`, push the same commit to `gh-pages` (`git push origin main:gh-pages`), or switch the source to `main` in Settings, then Pages.
