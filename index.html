@@ -133,11 +133,15 @@ p{text-wrap:pretty}
   .hero h1{grid-column:1 / span 7}
   .hero__head{--go:calc(((min(100vw - 2 * var(--gutter), var(--wrap)) - 264px) * 7 / 12 + 144px) / 5.7)}
   .hero h1 .sub{font-size:clamp(34px,3.35vw,50px)}
-  /* the paragraph's first capital starts level with the top of the g in "hiring".
-     Chivo: ascent .94, descent .25, top of g .609, cap height .6875 (em).
-     g top below the headline's line top = ((.92 - 1.19) / 2 + .94 - .609) em = .196 em of the headline;
-     P top below the paragraph's line top = ((1.55 - 1.19) / 2 + .94 - .6875) x 18px = 7.8px */
-  .hero__side{grid-column:8 / -1;margin-top:calc(var(--go) * .196 - 7.8px)}
+  /* The right column is pinned to the headline by eye, from Chivo's metrics
+     (ascent .94, descent .25, x-height .516, cap height .6875 em):
+     - top: the paragraph's first capital starts level with the x-height of "hiring" (the top of the g's bowl).
+       x-height below the headline's line top = ((.92 - 1.19) / 2 + .94 - .516) em = .289 em of the headline;
+       cap top below the paragraph's line top = ((1.55 - 1.19) / 2 + .94 - .6875) x 18px = 7.8px
+     - bottom: the button sits on the baseline of the line under the headline.
+       that baseline is (.25 + (1.06 - 1.19) / 2 + .08 padding) em = .265 em of that line above the headline's bottom */
+  .hero__side{grid-column:8 / -1;align-self:stretch;display:flex;flex-direction:column;gap:16px;margin-top:calc(var(--go) * .289 - 7.8px);padding-bottom:calc(clamp(34px,3.35vw,50px) * .265)}
+  .hero__side .hero__actions{margin-top:auto}
 }
 .hero__side p{color:var(--muted);font-size:18px;line-height:1.55;max-width:38ch}
 .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:26px}
