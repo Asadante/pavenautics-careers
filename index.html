@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>We're hiring: careers at Pavenautics, aviation hardware manufacturing</title>
-<meta name="description" content="Pavenautics manufactures precision flight hardware for aviation. See every open role on our careers portal.">
+<title>We're hiring: careers at Pavenautics, Pakistan's leading aviation manufacturer</title>
+<meta name="description" content="Pavenautics is Pakistan's leading aviation manufacturer, with the largest facility of its kind in the country. See every open role on our careers portal.">
 <meta name="site-kind" content="tech">
 <meta name="page-type" content="product">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="We're hiring at Pavenautics">
-<meta property="og:description" content="Open roles at Pavenautics, a manufacturer of precision flight hardware for aviation.">
+<meta property="og:description" content="Open roles at Pavenautics, Pakistan's leading aviation manufacturer, with the largest facility of its kind in the country.">
 <meta property="og:image" content="https://asadante.github.io/pavenautics-careers/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -90,9 +90,9 @@ p{text-wrap:pretty}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding-top:var(--nav-h);overflow:hidden}
 .hero__head{display:block;padding-top:clamp(20px,4.5vh,52px)}
-/* "We're hiring" is the headline: it fills most of the line at every width */
-.hero h1 .go{display:block;color:var(--green);font-size:calc((100vw - 2 * var(--gutter)) / 5.45);line-height:.92;letter-spacing:-.05em;padding-bottom:.04em}
-.hero h1 .sub{display:block;margin-top:clamp(14px,2.4vh,28px);font-size:clamp(28px,7.6vw,40px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);max-width:10.5em}
+/* "We're hiring" is the headline: as wide as its own column allows */
+.hero h1 .go{display:block;color:var(--green);font-size:min(calc((100vw - 2 * var(--gutter)) / 5.6),108px);line-height:.92;letter-spacing:-.05em;padding-bottom:.04em}
+.hero h1 .sub{display:block;margin-top:clamp(12px,2vh,22px);font-size:clamp(28px,7.6vw,40px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);max-width:10.5em}
 /* the line under "We're hiring" turns over every few seconds: out upward, the next one up from below */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rotator{display:grid;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.08em}
@@ -101,20 +101,14 @@ p{text-wrap:pretty}
 .rotator > span.is-out{opacity:0;transform:translateY(-55%);transition-duration:.36s,.55s;transition-delay:0s}
 .no-rot .rotator > span:not(:first-child){display:none}
 .no-rot .rotator > span:first-child{opacity:1;transform:none}
-.hero__side{margin-top:20px}
+.hero__side{margin-top:24px}
 @media (min-width:1024px){
-  .hero h1 .go{font-size:min(calc((100vw - 2 * var(--gutter)) / 6.5),198px)}
-  .hero h1 .sub{font-size:clamp(36px,3.9vw,56px)}
-}
-@supports (grid-template-rows:subgrid){
-  @media (min-width:1024px){
-    /* the headline's second line and the side copy share one row, under "We're hiring" */
-    .hero__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;column-gap:24px}
-    .hero h1{grid-column:1 / -1;grid-row:1 / span 2;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid}
-    .hero h1 .go{grid-column:1 / -1;grid-row:1}
-    .hero h1 .sub{grid-column:1 / span 7;grid-row:2}
-    .hero__side{grid-column:8 / -1;grid-row:2;margin-top:clamp(18px,2.8vh,34px)}
-  }
+  /* two columns: the headline on the left seven, the paragraph and button on the right five */
+  .hero__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+  .hero h1{grid-column:1 / span 7}
+  .hero h1 .go{font-size:calc(((min(100vw - 2 * var(--gutter), var(--wrap)) - 264px) * 7 / 12 + 144px) / 5.7)}
+  .hero h1 .sub{font-size:clamp(34px,3.35vw,50px)}
+  .hero__side{grid-column:8 / -1;margin-top:0;padding-bottom:.35em}
 }
 .hero__side p{color:var(--muted);font-size:18px;line-height:1.55;max-width:38ch}
 .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:26px}
@@ -137,6 +131,35 @@ p{text-wrap:pretty}
   .hero__actions .btn{width:100%}
   .stage{min-height:300px}
   .stage__ctrl{bottom:22px}
+}
+
+/* ---------- why work here: four reasons on a climb-out line ---------- */
+.why{background:var(--surface)}
+.why .wrap{position:relative;z-index:1}
+.why__head{display:grid;gap:20px}
+.why h2{font-size:clamp(36px,4.6vw,66px);line-height:1;letter-spacing:-.045em;max-width:12ch}
+.why__head p{color:var(--muted);font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:40ch}
+.climb__line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.climb__base{stroke:var(--line-2);stroke-width:1.25;stroke-dasharray:3 7}
+.climb__draw{stroke:var(--navy);stroke-width:1.75;stroke-linecap:round}
+.climb__list{display:grid;gap:36px;margin-top:clamp(40px,7vh,72px)}
+.climb__item{position:relative;padding-left:44px}
+.climb__dot{position:absolute;left:0;top:.3em;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid var(--line-2);transition:background-color .4s var(--ease),border-color .4s var(--ease),box-shadow .5s var(--ease)}
+.climb__dot.is-on{background:var(--green);border-color:var(--green);box-shadow:0 0 0 6px var(--green-tint)}
+.climb__item h3{font-size:clamp(20px,1.7vw,24px);line-height:1.2;letter-spacing:-.02em;font-weight:500}
+.climb__item p{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.55;max-width:44ch}
+@media (min-width:1024px){
+  .why__head{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+  .why h2{grid-column:1 / span 6}
+  .why__head p{grid-column:8 / -1;padding-bottom:.4em}
+  /* the reasons step upward left to right, like a climb after take-off */
+  .climb{--step:clamp(40px,6.5vh,64px)}
+  .climb__list{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:clamp(56px,9vh,96px)}
+  .climb__item{padding-left:0;padding-right:12px}
+  .climb__item:nth-child(1){margin-top:calc(var(--step) * 3)}
+  .climb__item:nth-child(2){margin-top:calc(var(--step) * 2)}
+  .climb__item:nth-child(3){margin-top:var(--step)}
+  .climb__dot{position:relative;top:0;display:block;margin-bottom:22px}
 }
 
 /* ---------- statement: the dealt word-highlight moment ---------- */
@@ -193,9 +216,9 @@ p{text-wrap:pretty}
   <!-- hero: the lift lines round an unseen wing section are the picture -->
   <section class="hero" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap hero__head">
-      <h1 id="hero-h"><span class="go rise" style="--d:0">We're hiring</span> <span class="sub rise" style="--d:1"><span class="vh">people to build aviation hardware</span><span class="rotator" id="rotator" aria-hidden="true"><span class="is-on">people to build aviation hardware</span><span>machinists for flight-critical parts</span><span>technicians for precision assembly</span><span>inspectors who sign off every part</span></span></span></h1>
+      <h1 id="hero-h"><span class="go rise" style="--d:0">We're hiring</span> <span class="sub rise" style="--d:1"><span class="vh">people to build aviation hardware</span><span class="rotator" id="rotator" aria-hidden="true"><span class="is-on">people to build aviation hardware</span><span>engineers who turn drawings into parts</span><span>machinists for flight-critical parts</span><span>technicians for precision assembly</span><span>inspectors who sign off every part</span></span></span></h1>
       <div class="hero__side">
-        <p class="rise" style="--d:2">Pavenautics is a precision manufacturer of parts that fly. Every open role, from the shop floor to quality, is on our careers portal.</p>
+        <p class="rise" style="--d:2">Pavenautics is Pakistan's leading aviation manufacturer, with the largest facility of its kind in the country. If you're an aerospace engineer, or anyone who wants to make things that fly, this is where to start.</p>
         <div class="hero__actions rise" style="--d:3">
           <a class="btn" href="https://example.com/careers" data-portal>See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
@@ -208,6 +231,25 @@ p{text-wrap:pretty}
         <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
         <span class="stage__ctrl-label">Pause</span>
       </button>
+    </div>
+  </section>
+
+  <!-- why work here: four reasons that step upward like a climb-out -->
+  <section class="section why" id="why" aria-labelledby="why-h">
+    <svg class="climb__line" id="climb-line" aria-hidden="true" fill="none"><path class="climb__base"/><path class="climb__draw"/></svg>
+    <div class="wrap">
+      <div class="why__head">
+        <h2 id="why-h">A career with room to climb</h2>
+        <p>Whether you studied aerospace engineering or learned your trade on the shop floor, there's a path for you at Pavenautics.</p>
+      </div>
+      <div class="climb" id="climb">
+        <ul class="climb__list">
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Work on hardware that flies</h3><p>What you make here goes into the air, not into a drawer. Few jobs in Pakistan can say that.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Put your aerospace degree to work</h3><p>Engineers here take a drawing to a finished, proven part: the process, the tooling, the inspection, and the standards behind it.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Learn at the country's biggest scale</h3><p>The largest facility of its kind in Pakistan puts more processes, machines, and parts within reach than anywhere else here.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Grow alongside every craft</h3><p>Engineers, machinists, technicians, and inspectors work side by side, so you learn how a flight part really gets made.</p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -358,6 +400,62 @@ const PORTAL_URL = 'https://example.com/careers';
     };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); update();
+  }
+
+  /* why: the climb-out line draws as the section comes up the screen (done once all of it is in view), and each reason's dot lights as the line reaches it */
+  const why = document.getElementById('why'), climb = document.getElementById('climb');
+  if (why && climb) {
+    const svg = document.getElementById('climb-line');
+    const base = svg.querySelector('.climb__base'), draw = svg.querySelector('.climb__draw');
+    const dots = [...climb.querySelectorAll('.climb__dot')];
+    const f = n => n.toFixed(1);
+    let total = 0, marks = [], ticking = false;
+    const layout = () => {
+      const sr = why.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${f(sr.width)} ${f(sr.height)}`);
+      const P = dots.map(d => { const r = d.getBoundingClientRect(); return [r.left + r.width / 2 - sr.left, r.top + r.height / 2 - sr.top]; });
+      const n = P.length, parts = [];
+      if (Math.abs(P[0][0] - P[n - 1][0]) < 4) {
+        // stacked: one line down through the dots
+        parts.push(`M${f(P[0][0])} ${f(P[0][1])}`);
+        for (let i = 1; i < n; i++) parts.push(`L${f(P[i][0])} ${f(P[i][1])}`);
+      } else {
+        // a level run in from the left edge, rotation at the first reason, then a steady climb out past the last
+        const [xa, ya] = P[n - 2], [xb, yb] = P[n - 1];
+        const slope = (yb - ya) / (xb - xa);
+        const end = [sr.width, Math.max(6, yb + slope * (sr.width - xb))];
+        const Q = [...P, end];
+        const T = Q.map((q, i) => i === 0 ? [(Q[1][0] - q[0]) * 0.9, 0]
+          : i === Q.length - 1 ? [q[0] - Q[i - 1][0], q[1] - Q[i - 1][1]]
+          : [(Q[i + 1][0] - Q[i - 1][0]) / 2, (Q[i + 1][1] - Q[i - 1][1]) / 2]);
+        parts.push(`M0 ${f(P[0][1])}L${f(P[0][0])} ${f(P[0][1])}`);
+        for (let i = 0; i < Q.length - 1; i++) {
+          const a = Q[i], b = Q[i + 1];
+          parts.push(`C${f(a[0] + T[i][0] / 3)} ${f(a[1] + T[i][1] / 3)} ${f(b[0] - T[i + 1][0] / 3)} ${f(b[1] - T[i + 1][1] / 3)} ${f(b[0])} ${f(b[1])}`);
+        }
+      }
+      // length along the line to each dot (part k ends at dot k)
+      marks = dots.map((_, k) => { draw.setAttribute('d', parts.slice(0, k + 1).join('')); return draw.getTotalLength(); });
+      const d = parts.join('');
+      draw.setAttribute('d', d); base.setAttribute('d', d);
+      total = draw.getTotalLength();
+      draw.style.strokeDasharray = `${f(total)} ${f(total + 10)}`;
+      update();
+    };
+    const update = () => {
+      ticking = false;
+      const r = climb.getBoundingClientRect(), vh = innerHeight;
+      const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (r.height + vh * 0.04)));
+      const len = t * total;
+      draw.style.strokeDashoffset = f(total - len);
+      dots.forEach((d, i) => d.classList.toggle('is-on', len >= marks[i] - 1));
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', req, { passive: true });
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(layout); ro.observe(why); ro.observe(climb); }
+    else addEventListener('resize', layout);
+    if (document.fonts) document.fonts.ready.then(layout);
+    layout();
   }
 
   /* ---------------------------------------------------------------

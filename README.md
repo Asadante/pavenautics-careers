@@ -16,7 +16,7 @@ Set the careers portal address. In `index.html`, near the bottom, change this on
 const PORTAL_URL = 'https://example.com/careers';
 ```
 
-Every "See open roles" button and team link picks it up.
+Every "See open roles" button and the footer link pick it up.
 
 ## Hosting
 
