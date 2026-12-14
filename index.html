@@ -76,12 +76,35 @@ p{text-wrap:pretty}
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:rgba(255,255,255,.96);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.is-scrolled{border-bottom-color:var(--line)}
 .nav__bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav.menu-open{border-bottom-color:var(--line)}
+.nav__right{display:flex;align-items:center}
+.nav__links{display:flex;align-items:center;transition:transform .5s var(--ease)}
+.nav__links a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;color:var(--text);font-size:15px;font-weight:500;text-decoration:none;background:linear-gradient(var(--green),var(--green)) 15px calc(50% + 12px)/0 1.5px no-repeat;transition:background-size .4s var(--ease),color .2s}
+.nav__links a:hover{color:var(--ink);background-size:calc(100% - 30px) 1.5px}
+.nav__cta{margin-left:12px}
+.nav__toggle{display:none;position:relative;width:44px;height:44px;margin-left:10px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.nav__toggle:hover{border-color:var(--navy)}
+.nav__toggle::before,.nav__toggle::after{content:"";position:absolute;left:13px;width:16px;height:1.75px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease)}
+.nav__toggle::before{top:17px}
+.nav__toggle::after{top:24px}
+.nav__toggle[aria-expanded="true"]::before{transform:translateY(3.5px) rotate(45deg)}
+.nav__toggle[aria-expanded="true"]::after{transform:translateY(-3.5px) rotate(-45deg)}
+.nav__menu{position:absolute;top:100%;left:0;right:0;height:calc(100svh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:4px 0 32px;opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.nav__menu.is-open{opacity:1;transform:none}
+.nav__menu nav a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);color:var(--ink);font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.nav__menu .btn{width:100%;margin-top:28px}
+.js .nav.menu-open .nav__cta{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:819px){
+  .nav__links{display:none}
+  .nav__toggle{display:inline-block}
+}
 .logo{display:inline-flex;align-items:center;min-height:44px}
 .logo img{height:64px;width:auto}
-/* the bar's button waits until the page's own "See open roles" buttons are off screen */
-.nav .btn{transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s,background-color .25s var(--ease),box-shadow .25s var(--ease)}
-.js .nav:not(.show-cta) .btn{opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none}
-@media (max-width:640px){.logo img{height:44px}.nav .btn{font-size:14px;padding:0 14px}}
+/* the bar's button waits until the page's own "See open roles" buttons are off screen, and the links slide over to close the gap meanwhile */
+.nav__cta{transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s,background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.js .nav:not(.show-cta) .nav__cta{opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none}
+.js .nav:not(.show-cta) .nav__links{transform:translateX(var(--cta-w,0px))}
+@media (max-width:640px){.logo img{height:44px}.nav__cta{font-size:14px;padding:0 14px}}
 
 /* ---------- sections ---------- */
 .section{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + clamp(32px,6vh,64px)) 0 clamp(56px,8vh,88px)}
@@ -91,8 +114,10 @@ p{text-wrap:pretty}
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding-top:var(--nav-h);overflow:hidden}
 .hero__head{display:block;padding-top:clamp(20px,4.5vh,52px)}
 /* "We're hiring" is the headline: as wide as its own column allows */
-.hero h1 .go{display:block;color:var(--green);font-size:min(calc((100vw - 2 * var(--gutter)) / 5.6),108px);line-height:.92;letter-spacing:-.05em;padding-bottom:.04em}
-.hero h1 .sub{display:block;margin-top:clamp(12px,2vh,22px);font-size:clamp(28px,7.6vw,40px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);max-width:10.5em}
+.hero h1{--go:min(calc((100vw - 2 * var(--gutter)) / 5.6),108px)}
+.hero h1 .go{display:block;color:var(--green);font-size:var(--go);line-height:.92;letter-spacing:-.05em;padding-bottom:.04em}
+/* the W's diagonal starts further in than its corner, so the line below steps in to meet it by eye */
+.hero h1 .sub{display:block;padding-left:calc(var(--go) * .055);margin-top:clamp(12px,2vh,22px);font-size:clamp(28px,7.6vw,40px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);max-width:10.5em}
 /* the line under "We're hiring" turns over every few seconds: out upward, the next one up from below */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rotator{display:grid;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.08em}
@@ -106,7 +131,7 @@ p{text-wrap:pretty}
   /* two columns: the headline on the left seven, the paragraph and button on the right five */
   .hero__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
   .hero h1{grid-column:1 / span 7}
-  .hero h1 .go{font-size:calc(((min(100vw - 2 * var(--gutter), var(--wrap)) - 264px) * 7 / 12 + 144px) / 5.7)}
+  .hero h1{--go:calc(((min(100vw - 2 * var(--gutter), var(--wrap)) - 264px) * 7 / 12 + 144px) / 5.7)}
   .hero h1 .sub{font-size:clamp(34px,3.35vw,50px)}
   .hero__side{grid-column:8 / -1;margin-top:0;padding-bottom:.35em}
 }
@@ -142,6 +167,8 @@ p{text-wrap:pretty}
 .climb__line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .climb__base{stroke:var(--line-2);stroke-width:1.25;stroke-dasharray:3 7}
 .climb__draw{stroke:var(--navy);stroke-width:1.75;stroke-linecap:round}
+.climb__wing{fill:var(--green)}
+.climb__keel{fill:#00512f}
 .climb__list{display:grid;gap:36px;margin-top:clamp(40px,7vh,72px)}
 .climb__item{position:relative;padding-left:44px}
 .climb__dot{position:absolute;left:0;top:.3em;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid var(--line-2);transition:background-color .4s var(--ease),border-color .4s var(--ease),box-shadow .5s var(--ease)}
@@ -179,8 +206,7 @@ p{text-wrap:pretty}
 .closing__art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .closing__body{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + 40px) 0 56px}
 .closing h2{color:#fff;font-size:clamp(42px,6.2vw,92px);line-height:.98;letter-spacing:-.045em;max-width:13ch}
-.closing__line{margin-top:24px;max-width:40ch;font-size:clamp(17px,1.4vw,20px);color:#e6eaf7;line-height:1.5}
-.closing .btn{margin-top:36px}
+.closing .btn{margin-top:clamp(32px,5vh,48px)}
 .closing :focus-visible{outline-color:#fff}
 .foot{position:relative;padding:0 0 clamp(40px,8vh,72px)}
 .foot__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;color:#e6eaf7}
@@ -208,7 +234,25 @@ p{text-wrap:pretty}
 <header class="nav" id="nav">
   <div class="wrap nav__bar">
     <a class="logo" href="#top"><img src="assets/pavenautics-logo.webp" width="720" height="351" alt="Pavenautics"></a>
-    <a class="btn btn--sm" href="https://example.com/careers" data-portal>See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="nav__right">
+      <nav class="nav__links" aria-label="Main">
+        <a href="#why">Why join</a>
+        <a href="https://example.com/about" data-about>About</a>
+        <a href="https://example.com/contact" data-contact>Contact</a>
+      </nav>
+      <a class="btn btn--sm nav__cta" href="https://example.com/careers" data-portal>See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu"><span class="vh">Menu</span></button>
+    </div>
+  </div>
+  <div class="nav__menu" id="nav-menu" hidden>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a href="#why">Why join</a>
+        <a href="https://example.com/about" data-about>About</a>
+        <a href="https://example.com/contact" data-contact>Contact</a>
+      </nav>
+      <a class="btn" href="https://example.com/careers" data-portal>See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </div>
 </header>
 
@@ -216,9 +260,9 @@ p{text-wrap:pretty}
   <!-- hero: the lift lines round an unseen wing section are the picture -->
   <section class="hero" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap hero__head">
-      <h1 id="hero-h"><span class="go rise" style="--d:0">We're hiring</span> <span class="sub rise" style="--d:1"><span class="vh">people to build aviation hardware</span><span class="rotator" id="rotator" aria-hidden="true"><span class="is-on">people to build aviation hardware</span><span>engineers who turn drawings into parts</span><span>machinists for flight-critical parts</span><span>technicians for precision assembly</span><span>inspectors who sign off every part</span></span></span></h1>
+      <h1 id="hero-h"><span class="go rise" style="--d:0">We're hiring</span> <span class="sub rise" style="--d:1"><span class="vh">people to build aviation hardware</span><span class="rotator" id="rotator" aria-hidden="true"><span class="is-on">people to build aviation hardware</span><span>engineers who turn drawings into parts</span><span>planners who keep production moving</span><span>machinists for flight-critical parts</span><span>people who look after our people</span><span>inspectors who sign off every part</span></span></span></h1>
       <div class="hero__side">
-        <p class="rise" style="--d:2">Pavenautics is Pakistan's leading aviation manufacturer, with the largest facility of its kind in the country. If you're an aerospace engineer, or anyone who wants to make things that fly, this is where to start.</p>
+        <p class="rise" style="--d:2">Pavenautics is Pakistan's leading aviation manufacturer, with the largest facility of its kind in the country. Whatever you do best, on the shop floor or off it, there's a place for you here.</p>
         <div class="hero__actions rise" style="--d:3">
           <a class="btn" href="https://example.com/careers" data-portal>See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
@@ -236,18 +280,18 @@ p{text-wrap:pretty}
 
   <!-- why work here: four reasons that step upward like a climb-out -->
   <section class="section why" id="why" aria-labelledby="why-h">
-    <svg class="climb__line" id="climb-line" aria-hidden="true" fill="none"><path class="climb__base"/><path class="climb__draw"/></svg>
+    <svg class="climb__line" id="climb-line" aria-hidden="true" fill="none"><path class="climb__base"/><path class="climb__draw"/><g class="climb__plane"><path class="climb__wing" d="M13 0-10-8.5-3.5 1Z"/><path class="climb__keel" d="M13 0-3.5 1-7 7.5Z"/></g></svg>
     <div class="wrap">
       <div class="why__head">
         <h2 id="why-h">A career with room to climb</h2>
-        <p>Whether you studied aerospace engineering or learned your trade on the shop floor, there's a path for you at Pavenautics.</p>
+        <p>Bring an engineering degree, a skilled trade, or a head for business. Whichever it is, there's a path for you at Pavenautics.</p>
       </div>
       <div class="climb" id="climb">
         <ul class="climb__list">
-          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Work on hardware that flies</h3><p>What you make here goes into the air, not into a drawer. Few jobs in Pakistan can say that.</p></li>
-          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Put your aerospace degree to work</h3><p>Engineers here take a drawing to a finished, proven part: the process, the tooling, the inspection, and the standards behind it.</p></li>
-          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Learn at the country's biggest scale</h3><p>The largest facility of its kind in Pakistan puts more processes, machines, and parts within reach than anywhere else here.</p></li>
-          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Grow alongside every craft</h3><p>Engineers, machinists, technicians, and inspectors work side by side, so you learn how a flight part really gets made.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Work on hardware that flies</h3><p>Whatever your job, what we make together goes into the air, not into a drawer. Few workplaces in Pakistan can say that.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Every role keeps it flying</h3><p>Planning, purchasing, finance, HR, IT, and logistics keep a flight-part factory running as surely as its machines do.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Learn at the country's biggest scale</h3><p>The largest facility of its kind in Pakistan puts more processes, more machines, and more kinds of work within reach than anywhere else here.</p></li>
+          <li class="climb__item"><span class="climb__dot" aria-hidden="true"></span><h3>Work beside every craft</h3><p>Engineers, machinists, planners, and inspectors work side by side, so you see how a flight part gets made from order to delivery.</p></li>
         </ul>
       </div>
     </div>
@@ -297,7 +341,6 @@ p{text-wrap:pretty}
   <div class="closing__body">
     <div class="wrap">
       <h2 id="close-h">Your next role is on our careers portal</h2>
-      <p class="closing__line">Every opening is listed there with its team, requirements, and how to apply.</p>
       <a class="btn btn--light" href="https://example.com/careers" data-portal>See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
@@ -306,6 +349,8 @@ p{text-wrap:pretty}
       <a class="logo" href="#top"><img src="assets/pavenautics-logo-white.webp" width="720" height="351" alt="Pavenautics, back to top" loading="lazy"></a>
       <nav aria-label="Footer">
         <a href="https://example.com/careers" data-portal>Careers portal</a>
+        <a href="https://example.com/about" data-about>About</a>
+        <a href="https://example.com/contact" data-contact>Contact</a>
       </nav>
       <p>&copy; <span id="year">2026</span> Pavenautics</p>
     </div>
@@ -317,6 +362,8 @@ p{text-wrap:pretty}
    The careers portal. Change this one line when the real URL is ready.
    --------------------------------------------------------------- */
 const PORTAL_URL = 'https://example.com/careers';
+const ABOUT_URL = 'https://example.com/about';       // the company's About page
+const CONTACT_URL = 'https://example.com/contact';   // the company's Contact page
 
 (() => {
   'use strict';
@@ -324,6 +371,8 @@ const PORTAL_URL = 'https://example.com/careers';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   document.querySelectorAll('[data-portal]').forEach(a => { a.href = PORTAL_URL; });
+  document.querySelectorAll('[data-about]').forEach(a => { a.href = ABOUT_URL; });
+  document.querySelectorAll('[data-contact]').forEach(a => { a.href = CONTACT_URL; });
   const yr = document.getElementById('year'); if (yr) yr.textContent = new Date().getFullYear();
 
   /* nav: hairline once scrolled */
@@ -340,6 +389,26 @@ const PORTAL_URL = 'https://example.com/careers';
     }, { rootMargin: '-' + nav.offsetHeight + 'px 0px 0px 0px' });
     pageCtas.forEach(el => io.observe(el));
   } else nav.classList.add('show-cta');
+  // how far the links slide right while the bar's button is away
+  const navCta = nav.querySelector('.nav__cta');
+  const setCtaW = () => nav.style.setProperty('--cta-w', (navCta.offsetWidth + 12) + 'px');
+  setCtaW(); addEventListener('resize', setCtaW); if (document.fonts) document.fonts.ready.then(setCtaW);
+
+  /* small screens: the links fold into a menu under the bar */
+  const menuBtn = document.getElementById('nav-toggle'), menu = document.getElementById('nav-menu');
+  if (menuBtn && menu) {
+    const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+    const setMenu = open => {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('menu-open', open);
+      if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); }
+      else { menu.classList.remove('is-open'); setTimeout(() => { if (!isOpen()) menu.hidden = true; }, 320); }
+    };
+    menuBtn.addEventListener('click', () => setMenu(!isOpen()));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setMenu(false); menuBtn.focus(); } });
+    matchMedia('(min-width: 820px)').addEventListener('change', e => { if (e.matches && isOpen()) setMenu(false); });
+  }
 
   /* headline: the line under "We're hiring" turns over at a fixed beat */
   const rotEl = document.getElementById('rotator');
@@ -402,23 +471,25 @@ const PORTAL_URL = 'https://example.com/careers';
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); update();
   }
 
-  /* why: the climb-out line draws as the section comes up the screen (done once all of it is in view), and each reason's dot lights as the line reaches it */
+  /* why: a paper plane takes off along the climb line as the section comes up the screen (airborne once all of it is in view); each reason's dot lights as the plane passes */
   const why = document.getElementById('why'), climb = document.getElementById('climb');
   if (why && climb) {
     const svg = document.getElementById('climb-line');
-    const base = svg.querySelector('.climb__base'), draw = svg.querySelector('.climb__draw');
+    const base = svg.querySelector('.climb__base'), draw = svg.querySelector('.climb__draw'), plane = svg.querySelector('.climb__plane');
     const dots = [...climb.querySelectorAll('.climb__dot')];
     const f = n => n.toFixed(1);
-    let total = 0, marks = [], ticking = false;
+    let total = 0, lo = 0, hi = 0, marks = [], cur = -1, target = 0, raf2 = 0, size = 1;
     const layout = () => {
       const sr = why.getBoundingClientRect();
       svg.setAttribute('viewBox', `0 0 ${f(sr.width)} ${f(sr.height)}`);
       const P = dots.map(d => { const r = d.getBoundingClientRect(); return [r.left + r.width / 2 - sr.left, r.top + r.height / 2 - sr.top]; });
       const n = P.length, parts = [];
-      if (Math.abs(P[0][0] - P[n - 1][0]) < 4) {
-        // stacked: one line down through the dots
-        parts.push(`M${f(P[0][0])} ${f(P[0][1])}`);
+      const stacked = Math.abs(P[0][0] - P[n - 1][0]) < 4;
+      if (stacked) {
+        // stacked: one line down through the dots, from just above the first to just past the last
+        parts.push(`M${f(P[0][0])} ${f(P[0][1] - 40)}L${f(P[0][0])} ${f(P[0][1])}`);
         for (let i = 1; i < n; i++) parts.push(`L${f(P[i][0])} ${f(P[i][1])}`);
+        parts.push(`L${f(P[n - 1][0])} ${f(P[n - 1][1] + 52)}`);
       } else {
         // a level run in from the left edge, rotation at the first reason, then a steady climb out past the last
         const [xa, ya] = P[n - 2], [xb, yb] = P[n - 1];
@@ -439,19 +510,34 @@ const PORTAL_URL = 'https://example.com/careers';
       const d = parts.join('');
       draw.setAttribute('d', d); base.setAttribute('d', d);
       total = draw.getTotalLength();
+      const last = marks[n - 1];
+      // where the plane waits before take-off, and where it is once the whole section is in view
+      if (stacked) { lo = 0; hi = total; size = 1.05; }
+      else { lo = 34; hi = last + Math.min(180, (total - last) * 0.55); size = 1.4; }
       draw.style.strokeDasharray = `${f(total)} ${f(total + 10)}`;
-      update();
+      update(true);
     };
-    const update = () => {
-      ticking = false;
+    const render = len => {
+      draw.style.strokeDashoffset = f(total - len);
+      const p = draw.getPointAtLength(len), q = draw.getPointAtLength(Math.max(0, len - 4)), r = draw.getPointAtLength(Math.min(total, len + 4));
+      const ang = Math.atan2(r.y - q.y, r.x - q.x) * 180 / Math.PI;
+      plane.setAttribute('transform', `translate(${f(p.x)} ${f(p.y)}) rotate(${f(ang)}) scale(${size})`);
+      dots.forEach((dot, i) => dot.classList.toggle('is-on', len >= marks[i] - 1));
+    };
+    const step = () => {
+      cur += (target - cur) * 0.14;               // ease toward the scroll position so the plane glides
+      if (Math.abs(target - cur) < 0.4) cur = target;
+      render(cur);
+      raf2 = cur === target ? 0 : requestAnimationFrame(step);
+    };
+    const update = snap => {
       const r = climb.getBoundingClientRect(), vh = innerHeight;
       const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (r.height + vh * 0.04)));
-      const len = t * total;
-      draw.style.strokeDashoffset = f(total - len);
-      dots.forEach((d, i) => d.classList.toggle('is-on', len >= marks[i] - 1));
+      target = lo + t * (hi - lo);
+      if (snap === true || cur < 0 || reduced.matches) { cancelAnimationFrame(raf2); raf2 = 0; cur = target; render(cur); return; }
+      if (!raf2) raf2 = requestAnimationFrame(step);
     };
-    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    addEventListener('scroll', req, { passive: true });
+    addEventListener('scroll', () => update(), { passive: true });
     if ('ResizeObserver' in window) { const ro = new ResizeObserver(layout); ro.observe(why); ro.observe(climb); }
     else addEventListener('resize', layout);
     if (document.fonts) document.fonts.ready.then(layout);

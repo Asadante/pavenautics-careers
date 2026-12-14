@@ -10,13 +10,13 @@ A single static "We're hiring" page. Plain HTML, CSS and JavaScript with no buil
 
 ## Before it goes live
 
-Set the careers portal address. In `index.html`, near the bottom, change this one line:
+Set the real addresses. In `index.html`, near the bottom, change these lines:
 
 ```js
-const PORTAL_URL = 'https://example.com/careers';
+const PORTAL_URL = 'https://example.com/careers';    // every "See open roles" button and the footer link
+const ABOUT_URL = 'https://example.com/about';        // "About" in the top bar, the phone menu and the footer
+const CONTACT_URL = 'https://example.com/contact';    // "Contact" in the same three places
 ```
-
-Every "See open roles" button and the footer link pick it up.
 
 ## Hosting
 
