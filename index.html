@@ -114,7 +114,7 @@ p{text-wrap:pretty}
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding-top:var(--nav-h);overflow:hidden}
 .hero__head{display:block;padding-top:clamp(20px,4.5vh,52px)}
 /* "We're hiring" is the headline: as wide as its own column allows */
-.hero h1{--go:min(calc((100vw - 2 * var(--gutter)) / 5.6),108px)}
+.hero__head{--go:min(calc((100vw - 2 * var(--gutter)) / 5.6),108px)}   /* size of "We're hiring" */
 .hero h1 .go{display:block;color:var(--green);font-size:var(--go);line-height:.92;letter-spacing:-.05em;padding-bottom:.04em}
 /* the W's diagonal starts further in than its corner, so the line below steps in to meet it by eye */
 .hero h1 .sub{display:block;padding-left:calc(var(--go) * .055);margin-top:clamp(12px,2vh,22px);font-size:clamp(28px,7.6vw,40px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);max-width:10.5em}
@@ -129,11 +129,15 @@ p{text-wrap:pretty}
 .hero__side{margin-top:24px}
 @media (min-width:1024px){
   /* two columns: the headline on the left seven, the paragraph and button on the right five */
-  .hero__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+  .hero__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
   .hero h1{grid-column:1 / span 7}
-  .hero h1{--go:calc(((min(100vw - 2 * var(--gutter), var(--wrap)) - 264px) * 7 / 12 + 144px) / 5.7)}
+  .hero__head{--go:calc(((min(100vw - 2 * var(--gutter), var(--wrap)) - 264px) * 7 / 12 + 144px) / 5.7)}
   .hero h1 .sub{font-size:clamp(34px,3.35vw,50px)}
-  .hero__side{grid-column:8 / -1;margin-top:0;padding-bottom:.35em}
+  /* the paragraph's first capital starts level with the top of the g in "hiring".
+     Chivo: ascent .94, descent .25, top of g .609, cap height .6875 (em).
+     g top below the headline's line top = ((.92 - 1.19) / 2 + .94 - .609) em = .196 em of the headline;
+     P top below the paragraph's line top = ((1.55 - 1.19) / 2 + .94 - .6875) x 18px = 7.8px */
+  .hero__side{grid-column:8 / -1;margin-top:calc(var(--go) * .196 - 7.8px)}
 }
 .hero__side p{color:var(--muted);font-size:18px;line-height:1.55;max-width:38ch}
 .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:26px}
