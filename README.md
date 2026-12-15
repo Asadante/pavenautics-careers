@@ -1,25 +1,55 @@
-# Pavenautics careers page
+# Pavenautics website
 
-A single static "We're hiring" page. Plain HTML, CSS and JavaScript with no build step, so GitHub Pages can serve it as is.
+The company site for pavenautics.com: plain HTML, CSS and JavaScript with no build step, so GitHub Pages serves it as it is.
 
-## Files
+## Pages
 
-- `index.html` is the whole page: markup, styles and scripts.
-- `assets/` holds the Pavenautics logo (colour and white), the favicon and the home-screen icon.
-- `share.png` is the picture shown when the link is shared.
+| Address | File | What it is |
+|---|---|---|
+| `/` | `index.html` | Home: what Pavenautics makes, how to get a quote, careers |
+| `/about/` | `about/index.html` | Who we are, how we work, our standard |
+| `/capabilities/` | `capabilities/index.html` | The five steps of an order, the four teams, what to send for a quote |
+| `/careers/` | `careers/index.html` | The "We're hiring" page (it keeps its own styles and scripts inside the file) |
+| `/contact/` | `contact/index.html` | Email addresses and the quote request form |
+| any missing address | `404.html` | "We can't find that page" |
 
-## Before it goes live
+`assets/site.css` and `assets/site.js` are shared by every page except Careers. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
 
-Set the real addresses. In `index.html`, near the bottom, change these lines:
+The wing rib on the home page and the lug fitting are drawn in code as SVG, so they stay sharp at every size and need no image files.
 
-```js
-const PORTAL_URL = 'https://example.com/careers';    // every "See open roles" button and the footer link
-const ABOUT_URL = 'https://example.com/about';        // "About" in the top bar, the phone menu and the footer
-const CONTACT_URL = 'https://example.com/contact';    // "Contact" in the same three places
-```
+## Changing the words or the contact details
+
+Open the page's `index.html` and edit the text between the tags. The things most likely to change:
+
+- **Email address**: `contact/index.html`, the `info@pavenautics.com` lines and the form's `data-to="info@pavenautics.com"` (that is where quote requests go).
+- **Address and phone**: `contact/index.html` has a commented-out block, ready to fill in, just under the email lines.
+- **Careers portal**: if you get one, set `PORTAL_URL` near the bottom of `careers/index.html`. Until then "See open roles" goes to the Contact page.
+
+The quote form does not need a server: it checks what was typed and opens the visitor's email app with the request written out, ready for them to attach drawings and send.
 
 ## Hosting
 
-Live at https://asadante.github.io/pavenautics-careers/
+GitHub Pages serves this repository. After merging to `main`, make sure Pages publishes from `main` (Settings, then Pages, then "Deploy from a branch", branch `main`, folder `/ (root)`), or push the same commit to `gh-pages` (`git push origin main:gh-pages`) if Pages still publishes from that branch.
 
-GitHub Pages serves this site from the `gh-pages` branch. After changing `main`, push the same commit to `gh-pages` (`git push origin main:gh-pages`), or switch the source to `main` in Settings, then Pages.
+### Custom domain (pavenautics.com)
+
+0. Recommended first: verify the domain with GitHub so nobody else can ever point it at their own site. On GitHub, open your profile's Settings, then Pages, then "Add a domain", type `pavenautics.com`, and GitHub shows a TXT record. Send it to Nayatel along with the records below.
+1. Ask the DNS provider (Nayatel) to add these records and change nothing else. The MX and other mail records for the Zimbra mailboxes must stay as they are.
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+   | CNAME | `www` | `asadante.github.io` |
+
+   Any existing A, AAAA or CNAME record for `@` or `www` that points somewhere else has to be removed, or visitors will be sent to two places.
+2. In Settings, then Pages, type `pavenautics.com` under "Custom domain" and press Save. GitHub adds a `CNAME` file to the branch for you.
+3. Once the DNS check turns green (from a few minutes up to a day), tick "Enforce HTTPS".
+
+The 404 page links to `/assets/...` from the site root, so it shows correctly once the site is on pavenautics.com.
